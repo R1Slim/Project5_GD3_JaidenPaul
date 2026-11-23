@@ -1,3 +1,4 @@
+using UnityEditor.Rendering;
 using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
@@ -23,7 +24,7 @@ public class PlayerMovement : MonoBehaviour
 
     public LayerMask mask;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-   
+
 
     void Awake()
     {
@@ -42,21 +43,22 @@ public class PlayerMovement : MonoBehaviour
             RaycastAngle(PlayerRb.linearVelocity);
             if (GM.Shootout && Input.GetKeyDown(KeyCode.LeftShift))
             {
-            
+
                 shoot(transform);
+
             }
         }
         if (PlayerCol.name == "P2")
         {
             EasedDirectionArrows();
             RaycastAngle(PlayerRb.linearVelocity);
-            if(GM.Shootout && Input.GetKeyDown(KeyCode.RightShift))
+            if (GM.Shootout && Input.GetKeyDown(KeyCode.RightShift))
             {
                 shoot(transform);
             }
         }
-        
-        
+
+
     }
     void EasedDirectionwasd()
     {
@@ -138,49 +140,32 @@ public class PlayerMovement : MonoBehaviour
     }
     public void RaycastAngle(Vector2 PlayerDirection)
     {
-        float angle45 = ((2 * radius) * Mathf.PI) * (45 / 360);
-        //Quaternion rotation = Quaternion.AngleAxis(angle45, new Vector3(0,0,PlayerDirection));
-        for (int i = 0; i < 2; i++)
+
+        for (int i = 0; i < 4; i++)
         {
-            Vector3 angle = Quaternion.Euler(0, 0, 6.875f * (i + 1)) * PlayerDirection;
+            //if 1 or 2, direction is positive, if 3 or 4, direction is negative
+            float direction = i < 2 ? 1f : -1f;
+            //angle offset is 6.875 degrees for each raycast, multiplied by the direction
+            float angleOffset = 6.875f * ((i % 2) + 1) * direction;
+
+            Vector3 angle = Quaternion.Euler(0, 0, angleOffset) * PlayerDirection;
+
             RaycastHit2D hitinfo = Physics2D.Raycast(transform.position, angle.normalized, radius, mask);
+
             Debug.DrawRay(transform.position, angle.normalized * radius, Color.purple);
+
             if (hitinfo)
             {
-
-                Debug.Log(hitinfo.collider.gameObject);
-                if (hitinfo.collider.tag == "P2")
-                {
-                    LightsOn = true;
-                }
-                if(hitinfo.collider.tag == "P1")
-                {
-                    LightsOn = true;
-                }
-
-            }
-
-        }
-        for (int i = 0; i < 2; i++)
-        {
-            Vector3 angle = Quaternion.Euler(0, 0, -6.875f * (i + 1)) * PlayerDirection;
-            RaycastHit2D hitinfo = Physics2D.Raycast(transform.position, angle.normalized, radius, mask);
-            Debug.DrawRay(transform.position, angle.normalized * radius, Color.purple);
-            if (hitinfo)
-            {
-
                 Debug.Log(hitinfo.collider.gameObject);
 
-                if (hitinfo.collider.tag == "P2")
+                if (hitinfo.collider.CompareTag("P1") || hitinfo.collider.CompareTag("P2"))
                 {
                     LightsOn = true;
-                }
-                if(hitinfo.collider.tag == "P1")
-                {
-                    LightsOn = true;
+                    SpeedUp(hitinfo.collider);
                 }
             }
         }
+
         if (LightsOn)
         {
             Debug.Log("Lights on");
@@ -194,7 +179,13 @@ public class PlayerMovement : MonoBehaviour
         Rigidbody2D bulletRb = newBullet.GetComponent<Rigidbody2D>();
         bulletRb.linearVelocity = PlayerTransform.up * bulletSpeed;
     }
+    void SpeedUp(Collider2D other)
+    {
+        PlayerMovement p = other.gameObject.GetComponent<PlayerMovement>();
+        if (p != null)
+            p.speed = 10f;
 
+    }
 }
     // Update is called once per frame
     
