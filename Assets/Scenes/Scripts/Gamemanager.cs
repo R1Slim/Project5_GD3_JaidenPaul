@@ -1,4 +1,6 @@
 using JetBrains.Annotations;
+using System.Collections;
+using UnityEditor.Search;
 using UnityEngine;
 using UnityEngine.InputSystem.Android;
 using UnityEngine.Rendering.Universal;
@@ -27,12 +29,12 @@ public class Gamemanager : MonoBehaviour
         if (playermovement.LightsOn != true)
         {
             GlobalLight.intensity = 0f;
-            Shootout = false;
+            playermovement.canshoot = false;
         }
         else
         {
             GlobalLight.intensity = 1f;
-            Shootout = true;
+            playermovement.canshoot = true;
         }
        
         
@@ -58,8 +60,17 @@ public class Gamemanager : MonoBehaviour
         //    Instantiate(bullet, transform.position, Quaternion.identity);
 
     }
-    
-    
+    public IEnumerator ResetSpeed(PlayerMovement p)
+    {
+        p.SearchingForPlayer = false;
+        p.canshoot = false;
+        yield return new WaitForSeconds(3f);
+        p.speed = 5f;
+        p.SearchingForPlayer = true;
+        playermovement.LightsOn = false;
+        p.GetComponent<SpriteRenderer>().color = p.OriginalColor;
+    }
+
 
 }
 

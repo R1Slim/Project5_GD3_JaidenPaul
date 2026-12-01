@@ -1,3 +1,4 @@
+using Unity.Content;
 using UnityEditor.Rendering;
 using UnityEngine;
 
@@ -15,14 +16,19 @@ public class PlayerMovement : MonoBehaviour
     public bool isfacingright;
     public float radius = 6.5f;
     public bool LightsOn;
+
+    public bool SearchingForPlayer;
     public P2Movement Player2;
     public Gamemanager GM;
     public GameObject bullet;
     public Transform PlayerTransform;
     public float bulletSpeed = 10f;
     public static P1Movement _instance;
-
+    
     public LayerMask mask;
+
+    public Color OriginalColor;
+    public bool canshoot = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
 
@@ -31,7 +37,12 @@ public class PlayerMovement : MonoBehaviour
         PlayerCol = GetComponent<BoxCollider2D>();
         PlayerRb = GetComponent<Rigidbody2D>();
         PlayerSr = GetComponent<SpriteRenderer>();
+        OriginalColor = PlayerSr.color;
 
+    }
+    void Start()
+    {
+        SearchingForPlayer = true;
     }
 
     // Update is called once per frame
@@ -41,7 +52,7 @@ public class PlayerMovement : MonoBehaviour
         {
             EasedDirectionwasd();
             RaycastAngle(PlayerRb.linearVelocity);
-            if (GM.Shootout && Input.GetKeyDown(KeyCode.LeftShift))
+            if (canshoot&& Input.GetKeyDown(KeyCode.Tab))
             {
 
                 shoot(transform);
@@ -52,7 +63,7 @@ public class PlayerMovement : MonoBehaviour
         {
             EasedDirectionArrows();
             RaycastAngle(PlayerRb.linearVelocity);
-            if (GM.Shootout && Input.GetKeyDown(KeyCode.RightShift))
+            if (canshoot && Input.GetKeyDown(KeyCode.Backslash))
             {
                 shoot(transform);
             }
@@ -133,35 +144,42 @@ public class PlayerMovement : MonoBehaviour
 
         Vector2 vel = Vector2.Lerp(PlayerRb.linearVelocity, desired, smoothness);
         PlayerRb.linearVelocity = vel;
-
-        RaycastHit2D hit = Physics2D.Raycast(transform.position, vel.normalized, radius);
-        Debug.DrawRay(transform.position, vel.normalized * radius, Color.red);
+        if (SearchingForPlayer == true)
+        {
+            RaycastHit2D hit = Physics2D.Raycast(transform.position, vel.normalized, radius);
+            Debug.DrawRay(transform.position, vel.normalized * radius, Color.red);
+        }
         flashlight.up = vel.normalized;
     }
     public void RaycastAngle(Vector2 PlayerDirection)
     {
-
-        for (int i = 0; i < 4; i++)
+        if (SearchingForPlayer == true)
         {
-            //if 1 or 2, direction is positive, if 3 or 4, direction is negative
-            float direction = i < 2 ? 1f : -1f;
-            //angle offset is 6.875 degrees for each raycast, multiplied by the direction
-            float angleOffset = 6.875f * ((i % 2) + 1) * direction;
 
-            Vector3 angle = Quaternion.Euler(0, 0, angleOffset) * PlayerDirection;
-
-            RaycastHit2D hitinfo = Physics2D.Raycast(transform.position, angle.normalized, radius, mask);
-
-            Debug.DrawRay(transform.position, angle.normalized * radius, Color.purple);
-
-            if (hitinfo)
+            for (int i = 0; i < 4; i++)
             {
-                Debug.Log(hitinfo.collider.gameObject);
+                //if 1 or 2, direction is positive, if 3 or 4, direction is negative
+                float direction = i < 2 ? 1f : -1f;
+                //angle offset is 6.875 degrees for each raycast, multiplied by the direction
+                float angleOffset = 6.875f * ((i % 2) + 1) * direction;
 
-                if (hitinfo.collider.CompareTag("P1") || hitinfo.collider.CompareTag("P2"))
+                Vector3 angle = Quaternion.Euler(0, 0, angleOffset) * PlayerDirection;
+
+                RaycastHit2D hitinfo = Physics2D.Raycast(transform.position, angle.normalized, radius, mask);
+
+                Debug.DrawRay(transform.position, angle.normalized * radius, Color.purple);
+
+                if (hitinfo)
                 {
-                    LightsOn = true;
-                    SpeedUp(hitinfo.collider);
+                    Debug.Log(hitinfo.collider.gameObject);
+
+                    if (hitinfo.collider.CompareTag("P1") || hitinfo.collider.CompareTag("P2"))
+                    {
+                        LightsOn = true;
+                        canshoot = true;
+                        SpeedUp(hitinfo.collider);
+                        
+                    }
                 }
             }
         }
@@ -175,16 +193,19 @@ public class PlayerMovement : MonoBehaviour
     }
     void shoot(Transform PlayerTransform)
     {
+        
         GameObject newBullet = Instantiate(bullet, PlayerTransform.position, Quaternion.identity);
         Rigidbody2D bulletRb = newBullet.GetComponent<Rigidbody2D>();
         bulletRb.linearVelocity = PlayerTransform.up * bulletSpeed;
     }
     void SpeedUp(Collider2D other)
-    {
+    {   
+        other.GetComponent<SpriteRenderer>().color = Color.red;
         PlayerMovement p = other.gameObject.GetComponent<PlayerMovement>();
         if (p != null)
             p.speed = 10f;
-
+        StartCoroutine(GM.ResetSpeed(p));
+        
     }
 }
     // Update is called once per frame
