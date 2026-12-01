@@ -436,6 +436,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1369244908}
     - target: {fileID: 1157049740172940700, guid: 1b3a62d5f0064a344a17842f8a4fe806, type: 3}
+      propertyPath: mask.m_Bits
+      value: 64
+      objectReference: {fileID: 0}
+    - target: {fileID: 1157049740172940700, guid: 1b3a62d5f0064a344a17842f8a4fe806, type: 3}
       propertyPath: PlayerTransform
       value: 
       objectReference: {fileID: 1369244908}
@@ -2143,6 +2147,7 @@ MonoBehaviour:
   isfacingright: 0
   radius: 6.5
   LightsOn: 0
+  SearchingForPlayer: 0
   Player2: {fileID: 1819876519}
   GM: {fileID: 197355185}
   bullet: {fileID: 1786903419019537929, guid: b14d02cbbcf68af419b5eec8e111fe35, type: 3}
@@ -2151,6 +2156,8 @@ MonoBehaviour:
   mask:
     serializedVersion: 2
     m_Bits: 128
+  OriginalColor: {r: 0, g: 0, b: 0, a: 0}
+  canshoot: 0
 --- !u!1 &1819876516 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 19543246393823025, guid: 1b3a62d5f0064a344a17842f8a4fe806, type: 3}
@@ -2779,10 +2786,6 @@ PrefabInstance:
       propertyPath: Player1
       value: 
       objectReference: {fileID: 0}
-    - target: {fileID: 6695862120771388293, guid: 14f746d7aba60b648bec75e1f662a53a, type: 3}
-      propertyPath: Player2
-      value: 
-      objectReference: {fileID: 1819876519}
     - target: {fileID: 6695862120771388293, guid: 14f746d7aba60b648bec75e1f662a53a, type: 3}
       propertyPath: m_Enabled
       value: 1
