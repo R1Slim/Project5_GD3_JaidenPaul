@@ -424,6 +424,14 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1786903419019537929, guid: b14d02cbbcf68af419b5eec8e111fe35, type: 3}
     - target: {fileID: 1157049740172940700, guid: 1b3a62d5f0064a344a17842f8a4fe806, type: 3}
+      propertyPath: Player1
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 1157049740172940700, guid: 1b3a62d5f0064a344a17842f8a4fe806, type: 3}
+      propertyPath: Player2
+      value: 
+      objectReference: {fileID: 1819876523}
+    - target: {fileID: 1157049740172940700, guid: 1b3a62d5f0064a344a17842f8a4fe806, type: 3}
       propertyPath: PlayerSr
       value: 
       objectReference: {fileID: 1819876521}
@@ -614,7 +622,7 @@ Camera:
   field of view: 34
   orthographic: 1
   orthographic size: 5
-  m_Depth: -1
+  m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
     m_Bits: 119
@@ -623,10 +631,10 @@ Camera:
   m_TargetDisplay: 0
   m_TargetEye: 0
   m_HDR: 1
-  m_AllowMSAA: 0
+  m_AllowMSAA: 1
   m_AllowDynamicResolution: 0
   m_ForceIntoRT: 0
-  m_OcclusionCulling: 0
+  m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
 --- !u!4 &519420032
@@ -776,7 +784,7 @@ GameObject:
   - component: {fileID: 808755045}
   m_Layer: 0
   m_Name: Camera 2
-  m_TagString: Untagged
+  m_TagString: MainCamera
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -2148,7 +2156,6 @@ MonoBehaviour:
   radius: 6.5
   LightsOn: 0
   SearchingForPlayer: 0
-  Player2: {fileID: 1819876519}
   GM: {fileID: 197355185}
   bullet: {fileID: 1786903419019537929, guid: b14d02cbbcf68af419b5eec8e111fe35, type: 3}
   PlayerTransform: {fileID: 1489598837}
@@ -2163,17 +2170,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 19543246393823025, guid: 1b3a62d5f0064a344a17842f8a4fe806, type: 3}
   m_PrefabInstance: {fileID: 308325504}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1819876519 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: -1820375033676792628, guid: 1b3a62d5f0064a344a17842f8a4fe806, type: 3}
-  m_PrefabInstance: {fileID: 308325504}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1819876516}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e42a45652057a4e44857b95998bb1efe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::P2Movement
 --- !u!61 &1819876520 stripped
 BoxCollider2D:
   m_CorrespondingSourceObject: {fileID: -7495667166958028933, guid: 1b3a62d5f0064a344a17842f8a4fe806, type: 3}
@@ -2184,6 +2180,17 @@ SpriteRenderer:
   m_CorrespondingSourceObject: {fileID: 7194463449726641007, guid: 1b3a62d5f0064a344a17842f8a4fe806, type: 3}
   m_PrefabInstance: {fileID: 308325504}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1819876523 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1157049740172940700, guid: 1b3a62d5f0064a344a17842f8a4fe806, type: 3}
+  m_PrefabInstance: {fileID: 308325504}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1819876516}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 78e40c9e49a772c4e8dfc302cbf16c63, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
 --- !u!1001 &1938270898
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2785,7 +2792,11 @@ PrefabInstance:
     - target: {fileID: 6695862120771388293, guid: 14f746d7aba60b648bec75e1f662a53a, type: 3}
       propertyPath: Player1
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1682614630}
+    - target: {fileID: 6695862120771388293, guid: 14f746d7aba60b648bec75e1f662a53a, type: 3}
+      propertyPath: Player2
+      value: 
+      objectReference: {fileID: 1819876523}
     - target: {fileID: 6695862120771388293, guid: 14f746d7aba60b648bec75e1f662a53a, type: 3}
       propertyPath: m_Enabled
       value: 1

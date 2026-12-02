@@ -7,8 +7,8 @@ using UnityEngine.Rendering.Universal;
 
 public class Gamemanager : MonoBehaviour
 {
-    public P1Movement Player1;
-    public P2Movement Player2;
+    public PlayerMovement Player1;
+    public PlayerMovement Player2;
     public Light2D GlobalLight;
     public float Timer = 5f;
     public PlayerMovement playermovement;
@@ -26,7 +26,7 @@ public class Gamemanager : MonoBehaviour
     void Update()
     {
        
-        if (playermovement.LightsOn != true)
+        if (!Player1.LightsOn && !Player2.LightsOn)
         {
             GlobalLight.intensity = 0f;
             playermovement.canshoot = false;
@@ -36,28 +36,11 @@ public class Gamemanager : MonoBehaviour
             GlobalLight.intensity = 1f;
             playermovement.canshoot = true;
         }
-       
-        
 
 
-        //if (Shootout)
-        //{
-        //    Timer -= Time.deltaTime;
-        //    if (Input.GetKeyDown(KeyCode.LeftShift))
-        //    {
-        //        shootbulletsp1();
-        //    }
-        //    if (Input.GetKeyDown(KeyCode.RightShift))
-        //    {
-        //        shootbulletsp2();
-        //    }
-        //}
-
-        //public void shootbulletsp12()
-
-        //    ()
-        //{
-        //    Instantiate(bullet, transform.position, Quaternion.identity);
+    }
+    void TurnLightsOn()
+    {
 
     }
     public IEnumerator ResetSpeed(PlayerMovement p)
@@ -66,8 +49,11 @@ public class Gamemanager : MonoBehaviour
         p.canshoot = false;
         yield return new WaitForSeconds(3f);
         p.speed = 5f;
+        Player1.canshoot = false;
+        Player2.canshoot = false;
         p.SearchingForPlayer = true;
-        playermovement.LightsOn = false;
+        Player1.LightsOn = false;
+        Player2.LightsOn = false;
         p.GetComponent<SpriteRenderer>().color = p.OriginalColor;
     }
 

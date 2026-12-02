@@ -9,21 +9,21 @@ public class PlayerMovement : MonoBehaviour
     public SpriteRenderer PlayerSr;
     public BoxCollider2D PlayerCol;
     public Transform flashlight;
-
+    
     public float smoothness = 0.075f;
     public float speed = 5f;
     public Vector2 desired;
     public bool isfacingright;
     public float radius = 6.5f;
-    public bool LightsOn;
+    public bool LightsOn = false;
 
     public bool SearchingForPlayer;
-    public P2Movement Player2;
+    
     public Gamemanager GM;
     public GameObject bullet;
     public Transform PlayerTransform;
     public float bulletSpeed = 10f;
-    public static P1Movement _instance;
+    
     
     public LayerMask mask;
 
@@ -52,7 +52,7 @@ public class PlayerMovement : MonoBehaviour
         {
             EasedDirectionwasd();
             RaycastAngle(PlayerRb.linearVelocity);
-            if (canshoot&& Input.GetKeyDown(KeyCode.Tab))
+            if (canshoot && Input.GetKeyDown(KeyCode.Tab))
             {
 
                 shoot(transform);
@@ -108,8 +108,12 @@ public class PlayerMovement : MonoBehaviour
         Vector2 vel = Vector2.Lerp(PlayerRb.linearVelocity, desired, smoothness);
         PlayerRb.linearVelocity = vel;
 
-        RaycastHit2D hit = Physics2D.Raycast(transform.position, vel.normalized, radius);
-        Debug.DrawRay(transform.position, vel.normalized * radius, Color.red);
+        if (SearchingForPlayer == true)
+        {
+            RaycastHit2D hit = Physics2D.Raycast(transform.position, vel.normalized, radius);
+            Debug.DrawRay(transform.position, vel.normalized * radius, Color.red);
+            
+        }
         flashlight.up = vel.normalized;
     }
     void EasedDirectionArrows()
@@ -175,8 +179,6 @@ public class PlayerMovement : MonoBehaviour
 
                     if (hitinfo.collider.CompareTag("P1") || hitinfo.collider.CompareTag("P2"))
                     {
-                        LightsOn = true;
-                        canshoot = true;
                         SpeedUp(hitinfo.collider);
                         
                     }
@@ -187,6 +189,10 @@ public class PlayerMovement : MonoBehaviour
         if (LightsOn)
         {
             Debug.Log("Lights on");
+        }
+        if (!LightsOn)
+        {
+            Debug.Log("Lights Off");
         }
 
 
@@ -200,10 +206,14 @@ public class PlayerMovement : MonoBehaviour
     }
     void SpeedUp(Collider2D other)
     {   
+
         other.GetComponent<SpriteRenderer>().color = Color.red;
         PlayerMovement p = other.gameObject.GetComponent<PlayerMovement>();
+
         if (p != null)
             p.speed = 10f;
+        LightsOn = true;
+        canshoot = true;
         StartCoroutine(GM.ResetSpeed(p));
         
     }
