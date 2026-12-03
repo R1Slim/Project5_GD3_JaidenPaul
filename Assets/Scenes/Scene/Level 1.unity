@@ -451,6 +451,10 @@ PrefabInstance:
       propertyPath: PlayerTransform
       value: 
       objectReference: {fileID: 1369244908}
+    - target: {fileID: 1157049740172940700, guid: 1b3a62d5f0064a344a17842f8a4fe806, type: 3}
+      propertyPath: SearchingForPlayer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1299840295694566832, guid: 1b3a62d5f0064a344a17842f8a4fe806, type: 3}
       propertyPath: m_NormalizedViewPortRect.x
       value: 0.5

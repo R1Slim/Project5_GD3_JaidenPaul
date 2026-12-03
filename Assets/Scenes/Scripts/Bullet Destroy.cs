@@ -2,13 +2,16 @@ using UnityEngine;
 
 public class BulletDestroy : MonoBehaviour
 {
-    private void OnTriggerEnter2D(Collider2D other)
+    
+    public GameObject bullet;
+    public void OnCollisionEnter2D(Collision2D other)
     {
-        if (other.gameObject.layer == LayerMask.NameToLayer("wall"))
+        if (other.gameObject.tag == "Wall" || other.gameObject.tag == "P1" 
+            || other.gameObject.tag == "P2")
         {
             Destroy(gameObject);
         }
     }
-}
+}   
  
    
