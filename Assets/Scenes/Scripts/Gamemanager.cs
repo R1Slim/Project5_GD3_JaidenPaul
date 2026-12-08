@@ -64,7 +64,13 @@ public class Gamemanager : MonoBehaviour
         TurnLightsOff();
         p.GetComponent<SpriteRenderer>().color = p.OriginalColor;
     }
-
+    public IEnumerator FlashRed(GameObject player)
+    {
+        SpriteRenderer sr = player.GetComponent<SpriteRenderer>();
+        Color originalColor = sr.color;
+        sr.color = Color.darkRed;
+        yield return new WaitForSeconds(0.1f);
+        sr.color = originalColor;
+    }
 
 }
-

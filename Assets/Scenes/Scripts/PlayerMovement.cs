@@ -1,4 +1,5 @@
 
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerMovement : MonoBehaviour
@@ -8,7 +9,7 @@ public class PlayerMovement : MonoBehaviour
     public SpriteRenderer PlayerSr;
     public BoxCollider2D PlayerCol;
     public Transform flashlight;
-    
+    public int health = 100;
     public float smoothness = 0.075f;
     public float speed = 5f;
     public Vector2 desired;
@@ -23,7 +24,7 @@ public class PlayerMovement : MonoBehaviour
     public Transform PlayerTransform;
     public float bulletSpeed = 10f;
     
-    
+    public bool isAlive = true;
     public LayerMask mask;
 
     public Color OriginalColor;
@@ -55,6 +56,7 @@ public class PlayerMovement : MonoBehaviour
             {
                 shoot(transform);
             }
+            
         }
         if (PlayerCol.name == "P2")
         {
@@ -198,7 +200,10 @@ public class PlayerMovement : MonoBehaviour
         {
             Debug.Log("Lights Off");
         }
-
+        if(health <= 0)
+        {
+            isAlive = false;
+        }
 
     }
     void shoot(Transform PlayerTransform)
@@ -208,6 +213,7 @@ public class PlayerMovement : MonoBehaviour
         GameObject newBullet = Instantiate(bullet, PlayerTransform.position + offset, Quaternion.identity);
         Rigidbody2D bulletRb = newBullet.GetComponent<Rigidbody2D>();
         bulletRb.linearVelocity = PlayerTransform.up * bulletSpeed;
+      
     }
     void SpeedUp(Collider2D other)
     {   
