@@ -72,5 +72,11 @@ public class Gamemanager : MonoBehaviour
         yield return new WaitForSeconds(0.1f);
         sr.color = originalColor;
     }
+    public IEnumerator LoadNextLevel()
+    {
+        yield return new WaitForSeconds(10);
+        int currentLevelIndex = UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex;
+        UnityEngine.SceneManagement.SceneManager.LoadScene(currentLevelIndex + 1);
+    }
 
 }

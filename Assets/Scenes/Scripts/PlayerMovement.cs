@@ -18,7 +18,7 @@ public class PlayerMovement : MonoBehaviour
     public bool LightsOn = false;
 
     public bool SearchingForPlayer;
-    
+    public Animator anim;
     public Gamemanager GM;
     public GameObject bullet;
     public Transform PlayerTransform;
@@ -229,6 +229,20 @@ public class PlayerMovement : MonoBehaviour
         
         StartCoroutine(GM.ResetSpeed(p));
         
+    }
+    void Gameover()
+    {
+        if (health <= 0)
+        {
+            anim.SetBool("isAlive", false);
+            isAlive = false;
+            PlayerRb.linearVelocity = Vector2.zero;
+            PlayerRb.angularVelocity = 0f;
+            PlayerRb.simulated = false;
+            PlayerSr.enabled = false;
+            PlayerCol.enabled = false;
+            StartCoroutine(GM.LoadNextLevel());
+        }
     }
 }
     // Update is called once per frame

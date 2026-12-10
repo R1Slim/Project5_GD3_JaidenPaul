@@ -10,10 +10,10 @@ GameObject:
   m_Component:
   - component: {fileID: 4434872126700933038}
   - component: {fileID: 7194463449726641007}
-  - component: {fileID: -1820375033676792628}
   - component: {fileID: -7495667166958028933}
   - component: {fileID: -3005551643261910199}
   - component: {fileID: 1157049740172940700}
+  - component: {fileID: -1668125591141758540}
   m_Layer: 0
   m_Name: P2
   m_TagString: Untagged
@@ -95,27 +95,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &-1820375033676792628
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 19543246393823025}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e42a45652057a4e44857b95998bb1efe, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::P2Movement
-  p2rb: {fileID: -3005551643261910199}
-  p2sr: {fileID: 7194463449726641007}
-  p2col: {fileID: -7495667166958028933}
-  flashlight2: {fileID: 0}
-  smoothness: 0.075
-  speed: 5
-  desired: {x: 0, y: 0}
-  radius: 6.5
-  LightsOn: 0
 --- !u!61 &-7495667166958028933
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -205,17 +184,43 @@ MonoBehaviour:
   PlayerSr: {fileID: 0}
   PlayerCol: {fileID: 0}
   flashlight: {fileID: 0}
+  health: 100
   smoothness: 0.075
   speed: 5
   desired: {x: 0, y: 0}
   isfacingright: 0
   radius: 6.5
   LightsOn: 0
-  Player2: {fileID: 0}
+  SearchingForPlayer: 0
   GM: {fileID: 0}
   bullet: {fileID: 0}
   PlayerTransform: {fileID: 0}
   bulletSpeed: 10
+  isAlive: 1
   mask:
     serializedVersion: 2
     m_Bits: 0
+  OriginalColor: {r: 0, g: 0, b: 0, a: 0}
+  canshoot: 0
+--- !u!95 &-1668125591141758540
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 19543246393823025}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: c94b6451a53ff2349994838537eb43e3, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

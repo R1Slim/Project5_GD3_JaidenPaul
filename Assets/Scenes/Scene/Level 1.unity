@@ -395,11 +395,11 @@ PrefabInstance:
       propertyPath: m_GravityScale
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -1820375033676792628, guid: 1b3a62d5f0064a344a17842f8a4fe806, type: 3}
+    - target: {fileID: 0}
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: -1820375033676792628, guid: 1b3a62d5f0064a344a17842f8a4fe806, type: 3}
+    - target: {fileID: 0}
       propertyPath: flashlight2
       value: 
       objectReference: {fileID: 1283578390}
@@ -507,7 +507,8 @@ PrefabInstance:
       propertyPath: GM
       value: 
       objectReference: {fileID: 197355185}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 0}
     m_RemovedGameObjects: []
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 4434872126700933038, guid: 1b3a62d5f0064a344a17842f8a4fe806, type: 3}
@@ -650,7 +651,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: -0.0012499926, y: 0.0012500008, z: 0.000001562494, w: 0.99999845}
-  m_LocalPosition: {x: -6.97, y: 0.18, z: -10}
+  m_LocalPosition: {x: -24.4, y: 2.57, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -937,7 +938,7 @@ Transform:
   m_GameObject: {fileID: 808755044}
   serializedVersion: 2
   m_LocalRotation: {x: -0.001249991, y: 0.0012499769, z: 0.0000015624623, w: 0.99999845}
-  m_LocalPosition: {x: 18.58, y: -1.01, z: -10}
+  m_LocalPosition: {x: 37.85, y: -2.79, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2153,6 +2154,7 @@ MonoBehaviour:
   PlayerSr: {fileID: 1296871927}
   PlayerCol: {fileID: 1682614629}
   flashlight: {fileID: 1489598837}
+  health: 100
   smoothness: 0.075
   speed: 5
   desired: {x: 0, y: 0}
@@ -2164,6 +2166,7 @@ MonoBehaviour:
   bullet: {fileID: 1786903419019537929, guid: b14d02cbbcf68af419b5eec8e111fe35, type: 3}
   PlayerTransform: {fileID: 1489598837}
   bulletSpeed: 10
+  isAlive: 1
   mask:
     serializedVersion: 2
     m_Bits: 128
@@ -2653,6 +2656,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 41751451777290609, guid: 2dd70ca3b55714e4a95fd991653859a8, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3230101204290384424, guid: 2dd70ca3b55714e4a95fd991653859a8, type: 3}
+      propertyPath: m_Intensity
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3841495498667774775, guid: 2dd70ca3b55714e4a95fd991653859a8, type: 3}
