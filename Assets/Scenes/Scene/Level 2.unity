@@ -283,7 +283,7 @@ Transform:
   m_GameObject: {fileID: 31179324}
   serializedVersion: 2
   m_LocalRotation: {x: -0.0012499926, y: 0.0012500008, z: 0.000001562494, w: 0.99999845}
-  m_LocalPosition: {x: -10.34, y: -5.55, z: -10}
+  m_LocalPosition: {x: -24.4, y: 2.57, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -318,6 +318,7 @@ MonoBehaviour:
   radius: 6.5
   LightsOn: 0
   SearchingForPlayer: 0
+  anim: {fileID: 0}
   GM: {fileID: 1666859605}
   bullet: {fileID: 1786903419019537929, guid: b14d02cbbcf68af419b5eec8e111fe35, type: 3}
   PlayerTransform: {fileID: 57309857}
@@ -936,7 +937,7 @@ Transform:
   m_GameObject: {fileID: 526957946}
   serializedVersion: 2
   m_LocalRotation: {x: -0.001249991, y: 0.0012499769, z: 0.0000015624623, w: 0.99999845}
-  m_LocalPosition: {x: 26.66, y: 5.78, z: -10}
+  m_LocalPosition: {x: 37.85, y: -2.79, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1213,6 +1214,10 @@ PrefabInstance:
       propertyPath: GM
       value: 
       objectReference: {fileID: 1666859605}
+    - target: {fileID: 1157049740172940700, guid: 1b3a62d5f0064a344a17842f8a4fe806, type: 3}
+      propertyPath: anim
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 1157049740172940700, guid: 1b3a62d5f0064a344a17842f8a4fe806, type: 3}
       propertyPath: bullet
       value: 

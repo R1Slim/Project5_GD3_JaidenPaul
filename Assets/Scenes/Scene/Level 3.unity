@@ -274,6 +274,7 @@ MonoBehaviour:
   radius: 6.5
   LightsOn: 0
   SearchingForPlayer: 0
+  anim: {fileID: 0}
   GM: {fileID: 609208492}
   bullet: {fileID: 1786903419019537929, guid: b14d02cbbcf68af419b5eec8e111fe35, type: 3}
   PlayerTransform: {fileID: 114899857}
@@ -2875,6 +2876,10 @@ PrefabInstance:
       propertyPath: GM
       value: 
       objectReference: {fileID: 609208492}
+    - target: {fileID: 1157049740172940700, guid: 1b3a62d5f0064a344a17842f8a4fe806, type: 3}
+      propertyPath: anim
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 1157049740172940700, guid: 1b3a62d5f0064a344a17842f8a4fe806, type: 3}
       propertyPath: bullet
       value: 

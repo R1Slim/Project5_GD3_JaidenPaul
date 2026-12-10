@@ -15,6 +15,10 @@ public class BulletDestroy : MonoBehaviour
                 player.health -= 10;
                 GM.StartCoroutine(GM.FlashRed(other.gameObject));
             }
+            else
+            {
+                player.Gameover(other.gameObject);
+            }
         }
     }
 

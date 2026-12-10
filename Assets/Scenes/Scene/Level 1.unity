@@ -395,14 +395,6 @@ PrefabInstance:
       propertyPath: m_GravityScale
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 0}
-      propertyPath: flashlight2
-      value: 
-      objectReference: {fileID: 1283578390}
     - target: {fileID: 19543246393823025, guid: 1b3a62d5f0064a344a17842f8a4fe806, type: 3}
       propertyPath: m_Name
       value: P2
@@ -419,6 +411,10 @@ PrefabInstance:
       propertyPath: GM
       value: 
       objectReference: {fileID: 197355185}
+    - target: {fileID: 1157049740172940700, guid: 1b3a62d5f0064a344a17842f8a4fe806, type: 3}
+      propertyPath: anim
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 1157049740172940700, guid: 1b3a62d5f0064a344a17842f8a4fe806, type: 3}
       propertyPath: bullet
       value: 
@@ -2162,6 +2158,7 @@ MonoBehaviour:
   radius: 6.5
   LightsOn: 0
   SearchingForPlayer: 0
+  anim: {fileID: 0}
   GM: {fileID: 197355185}
   bullet: {fileID: 1786903419019537929, guid: b14d02cbbcf68af419b5eec8e111fe35, type: 3}
   PlayerTransform: {fileID: 1489598837}
