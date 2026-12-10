@@ -18,7 +18,8 @@ public class PlayerMovement : MonoBehaviour
     public bool LightsOn = false;
 
     public bool SearchingForPlayer;
-    public Animator anim;
+    public Animation anim;
+   
     public Gamemanager GM;
     public GameObject bullet;
     public Transform PlayerTransform;
@@ -230,11 +231,11 @@ public class PlayerMovement : MonoBehaviour
         StartCoroutine(GM.ResetSpeed(p));
         
     }
-    void Gameover()
+    public void Gameover()
     {
         if (health <= 0)
         {
-            anim.SetBool("isAlive", false);
+            anim.Play("Death");
             isAlive = false;
             PlayerRb.linearVelocity = Vector2.zero;
             PlayerRb.angularVelocity = 0f;

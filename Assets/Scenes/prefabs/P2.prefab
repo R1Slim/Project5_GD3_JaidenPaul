@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: -7495667166958028933}
   - component: {fileID: -3005551643261910199}
   - component: {fileID: 1157049740172940700}
-  - component: {fileID: -1668125591141758540}
+  - component: {fileID: 2726369636485758342}
   m_Layer: 0
   m_Name: P2
   m_TagString: Untagged
@@ -192,6 +192,7 @@ MonoBehaviour:
   radius: 6.5
   LightsOn: 0
   SearchingForPlayer: 0
+  anim: {fileID: 0}
   GM: {fileID: 0}
   bullet: {fileID: 0}
   PlayerTransform: {fileID: 0}
@@ -202,25 +203,19 @@ MonoBehaviour:
     m_Bits: 0
   OriginalColor: {r: 0, g: 0, b: 0, a: 0}
   canshoot: 0
---- !u!95 &-1668125591141758540
-Animator:
-  serializedVersion: 7
+--- !u!111 &2726369636485758342
+Animation:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 19543246393823025}
   m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: c94b6451a53ff2349994838537eb43e3, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
+  serializedVersion: 4
+  m_Animation: {fileID: 7400000, guid: c4082d832e8bd56468344007b5e28dc0, type: 2}
+  m_Animations: []
+  m_WrapMode: 0
+  m_PlayAutomatically: 0
   m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
+  m_UpdateMode: 0
+  m_CullingType: 0

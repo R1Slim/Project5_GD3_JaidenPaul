@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 5703752218581991579}
   - component: {fileID: -3657435643704128247}
   - component: {fileID: 8693469286649292632}
-  - component: {fileID: -5148240339347317882}
+  - component: {fileID: -1876480334561631831}
   m_Layer: 0
   m_Name: P1
   m_TagString: Untagged
@@ -167,25 +167,19 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1, y: 1}
   m_EdgeRadius: 0
---- !u!95 &-5148240339347317882
-Animator:
-  serializedVersion: 7
+--- !u!111 &-1876480334561631831
+Animation:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5502081210111904664}
   m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: c94b6451a53ff2349994838537eb43e3, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
+  serializedVersion: 4
+  m_Animation: {fileID: 7400000, guid: c4082d832e8bd56468344007b5e28dc0, type: 2}
+  m_Animations: []
+  m_WrapMode: 0
+  m_PlayAutomatically: 0
   m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
+  m_UpdateMode: 0
+  m_CullingType: 0
