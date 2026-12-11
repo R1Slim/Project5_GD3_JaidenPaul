@@ -17,7 +17,7 @@ public class BulletDestroy : MonoBehaviour
             }
             else
             {
-                player.Gameover(other.gameObject);
+                player.Gameover();
             }
         }
     }
