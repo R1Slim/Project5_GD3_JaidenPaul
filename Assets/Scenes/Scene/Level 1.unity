@@ -414,7 +414,7 @@ PrefabInstance:
     - target: {fileID: 1157049740172940700, guid: 1b3a62d5f0064a344a17842f8a4fe806, type: 3}
       propertyPath: anim
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1819876525}
     - target: {fileID: 1157049740172940700, guid: 1b3a62d5f0064a344a17842f8a4fe806, type: 3}
       propertyPath: bullet
       value: 
@@ -647,7 +647,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: -0.0012499926, y: 0.0012500008, z: 0.000001562494, w: 0.99999845}
-  m_LocalPosition: {x: -24.4, y: 2.57, z: -10}
+  m_LocalPosition: {x: -6.97, y: 0.18, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -934,7 +934,7 @@ Transform:
   m_GameObject: {fileID: 808755044}
   serializedVersion: 2
   m_LocalRotation: {x: -0.001249991, y: 0.0012499769, z: 0.0000015624623, w: 0.99999845}
-  m_LocalPosition: {x: 37.85, y: -2.79, z: -10}
+  m_LocalPosition: {x: 18.58, y: -1.01, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1628,6 +1628,10 @@ PrefabInstance:
       propertyPath: m_GravityScale
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -1876480334561631831, guid: 4baba78341397eb49907db45de11e01e, type: 3}
+      propertyPath: m_PlayAutomatically
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2163919285466690969, guid: 4baba78341397eb49907db45de11e01e, type: 3}
       propertyPath: m_NormalizedViewPortRect.width
       value: 0.5
@@ -2158,7 +2162,7 @@ MonoBehaviour:
   radius: 6.5
   LightsOn: 0
   SearchingForPlayer: 0
-  anim: {fileID: 0}
+  anim: {fileID: 1682614631}
   GM: {fileID: 197355185}
   bullet: {fileID: 1786903419019537929, guid: b14d02cbbcf68af419b5eec8e111fe35, type: 3}
   PlayerTransform: {fileID: 1489598837}
@@ -2169,6 +2173,11 @@ MonoBehaviour:
     m_Bits: 128
   OriginalColor: {r: 0, g: 0, b: 0, a: 0}
   canshoot: 0
+--- !u!111 &1682614631 stripped
+Animation:
+  m_CorrespondingSourceObject: {fileID: -1876480334561631831, guid: 4baba78341397eb49907db45de11e01e, type: 3}
+  m_PrefabInstance: {fileID: 1296871922}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1819876516 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 19543246393823025, guid: 1b3a62d5f0064a344a17842f8a4fe806, type: 3}
@@ -2195,6 +2204,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 78e40c9e49a772c4e8dfc302cbf16c63, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovement
+--- !u!111 &1819876525 stripped
+Animation:
+  m_CorrespondingSourceObject: {fileID: 2726369636485758342, guid: 1b3a62d5f0064a344a17842f8a4fe806, type: 3}
+  m_PrefabInstance: {fileID: 308325504}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1938270898
 PrefabInstance:
   m_ObjectHideFlags: 0
